@@ -11,17 +11,13 @@
  */
 class Solution {
 public:
-    int maxans=0;
-    void depth(TreeNode* root,int ans){
-        if(root==NULL){
-            maxans=max(ans,maxans);
-            return;
-        }
-        depth(root->left,ans+1);
-        depth(root->right,ans+1);
-    }
     int maxDepth(TreeNode* root) {
-        depth(root,0);
-        return maxans;
+        if(root==NULL){
+            return 0;
+        }
+        int left=maxDepth(root->left);
+        int right=maxDepth(root->right);
+        int height=1+max(left,right);
+        return height;
     }
 };
