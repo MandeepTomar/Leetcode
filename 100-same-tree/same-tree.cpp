@@ -15,15 +15,13 @@ public:
         if(p==NULL && q==NULL){
             return true;
         }
-        if(p==NULL && q!=NULL || p!=NULL && q==NULL){
+        if(p!=NULL && q==NULL || p==NULL && q!=NULL){
             return false;
         }
-        if(p->val!=q->val){
+        if(p->val != q->val){
             return false;
         }
-        int left=isSameTree(p->left,q->left);
-        int right=isSameTree(p->right,q->right);
-
-        return left&&right;
+        return(isSameTree(p->left,q->left) && isSameTree(p->right,q->right));
+        
     }
 };
