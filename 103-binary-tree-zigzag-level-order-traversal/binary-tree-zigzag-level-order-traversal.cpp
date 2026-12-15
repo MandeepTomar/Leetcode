@@ -18,6 +18,7 @@ public:
         }
         queue<TreeNode* >q;
         q.push(root);
+        int a=0;
         while(!q.empty()){
             vector<int>level;
             int size=q.size();
@@ -35,14 +36,13 @@ public:
                 
                 
             }
-            ans.push_back(level);
-        }
-        for(int i=0;i<ans.size();i++){
-            int a=i;
             if(a%2!=0){
-                reverse(ans[i].begin(),ans[i].end());
+                reverse(level.begin(),level.end());
             }
+            ans.push_back(level);
+            a++;
         }
+        
         return ans;
     }
 };
