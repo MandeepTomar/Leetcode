@@ -11,27 +11,28 @@
  */
 class Solution {
 public:
+    vector<int>ans;
     vector<int> rightSideView(TreeNode* root) {
-        vector<int>ans;
         if(root==NULL){
-            return ans;
+           return ans;
         }
         queue<TreeNode* >q;
         q.push(root);
+        ans.push_back(q.back()->val);
         while(!q.empty()){
-            int n=q.size();
+          int size=q.size();
+          for(int i=0;i<size;i++){
             TreeNode* curr=q.front();
-            while(n--){
-                curr=q.front();
-                q.pop();
-                if(curr->left!=NULL){
-                    q.push(curr->left);
-                }
-                if(curr->right!=NULL){
-                    q.push(curr->right);
-                }
+            q.pop();
+            if(curr->left!=NULL){
+                q.push(curr->left);
             }
-            ans.push_back(curr->val);
+            if(curr->right!=NULL){
+                q.push(curr->right);
+            }
+          }
+          if(!q.empty()){
+          ans.push_back(q.back()->val);}
         }
         return ans;
     }
