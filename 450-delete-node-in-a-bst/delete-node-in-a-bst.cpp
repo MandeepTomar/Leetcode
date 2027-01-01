@@ -11,25 +11,23 @@
  */
 class Solution {
 public:
-    TreeNode* findmin(TreeNode* root){
-        TreeNode* temp=root;
-        while(temp->left!=NULL){
-            temp=temp->left;
+    TreeNode* findMin(TreeNode* root){
+        while(root->left!=NULL){
+            root=root->left;
         }
-        return temp;
+        return root;
     }
     TreeNode* deleteNode(TreeNode* root, int key) {
         if(root==NULL){
             return NULL;
         }
-        else if(key>root->val){
-            root->right=deleteNode(root->right,key);
-        }
-        else if(key<root->val){
+        if(root->val>key){
             root->left=deleteNode(root->left,key);
         }
+        else if(root->val<key){
+            root->right=deleteNode(root->right,key);
+        }
         else{
-            
             if(root->left==NULL){
                 TreeNode* temp=root->right;
                 delete(root);
@@ -41,7 +39,7 @@ public:
                 return temp;
             }
             else{
-                TreeNode* successor=findmin(root->right);
+                TreeNode* successor=findMin(root->right);
                 root->val=successor->val;
                 root->right=deleteNode(root->right,successor->val);
             }
